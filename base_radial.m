@@ -18,10 +18,10 @@ switch tipo
         f = r;
     case 'cubica'
         f = r.^3;
-    case 'tps' %thin plate spline
-        f = zeros(size(r))
-        rp = r>0;
-        f= r.^2 .* log(r);
+     case 'tps' % thin plate spline
+        f = zeros(size(r));
+        rp = r > 0;
+        f(rp) = (r(rp).^2) .* log(r(rp));
     otherwise
         error('Tipo de función radial no reconocido.');
 end
